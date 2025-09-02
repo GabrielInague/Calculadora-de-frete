@@ -16,7 +16,7 @@ app.use(cors());
 
 //TABELA DE PREÇOS 
 const precos={
-    bicileta: 0.80,
+    bicicleta: 0.80,
     carro:0.95,
     drone:1.20
 }
