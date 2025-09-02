@@ -1,15 +1,49 @@
-// importando os modulos das dependencias
+// importando os modulos das dependências 
 const express = require("express");
 const cors = require("cors");
 
-// criando a instancia da aplicação express
+// CRIANDO A INSTÂNCIA DA APLIACAÇÃO EXPRESS
 const app = express();
 
-// definindo a porta da aplicação que irá executar 
-const port = 5001;
+//DIFINER A PORTA DA APLICAÇÃO QUE IRÁ EXECUTAR
+const port =5001;
+
+// CONFIGURAR O EXPRESS PARA REQUISIÇÕES EM JSON
+app.use(express.json());
+
+//HABILITA O COR PARA ACEITAR AS REQUISIÇÕES DA APLICAÇÃO
+app.use(cors());
+
+//TABELA DE PREÇOS 
+const precos={
+    bicileta: 0.80,
+    carro:0.95,
+    drone:1.20
+}
+
+// CRIANDO A ROTA DA APLICAÇÃO
+app.post("/calcularfrete",(req,res)=>{
+    // desestruturação para extrair as variaveis da aplicação
+    const{distancia,tipoTransporte}= req.body;
+
+    if(distancia === undefined || tipoTransporte ===undefined){
+        return res.status(400).json({error:"distância e transporte obrigatórios"})
+    }
+
+    const precoPorKM = precos[tipoTransporte.toLowerCase()];
+
+    if(precoPorKM === undefined){
+        return res.status(400).json({error:"Tipo de Transporte inválido"})
+    }
+
+    // CALCULAR O VALOR TOTAL DO FRETE
+    const valorTotal = distancia * precoPorKM;
+
+    res.json({valorTotal: valorTotal.toFixed(2)})//ARRENDA PARA 2 CASAS DECIMAIS
+})
 
 
-app.listen(port, ()=>{
-    console.log(`Servidor rodando na porta ${5001}`)
+app.listen(port,()=>{
+    console.log(`Servidor rodando na porta ${port}`)
 })
 
